@@ -38,6 +38,8 @@ website:
           href: notebooks/build_docker_image.html
         - text: "How to run AlphaFold3"
           href: notebooks/alphafold3_guide.html
+        - text: "How to run Nextflow pipelines"
+          href: notebooks/nextflow_guide.html
         - text: "Transcription and translation tool: Getting started"
           href: notebooks/transcription_workspace.html
         - text: "Transcription and translation tool: User guide"
