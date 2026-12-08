@@ -51,7 +51,7 @@ Here is a brief rundown of the arguments of the command above:
 
 - `--image sydneyinformaticshub/dgx-interactive-terminal` will run the base Docker image located at `sydneyinformaticshub/dgx-interactive-terminal` (see [what's installed](docker_image_reference.html#sydneyinformaticshubdgx-interactive-terminal)), you can replace this image with your own, perhaps built yourself with extra package installs and using this image as a base
 
-- `--gpu-devices-request 1 --cpu-core-request 1.0` requests 1 GPU and 1 CPU for the workflow. There are multiple options for selecting GPU and CPU RAM and devices, see [here](https://run-ai-docs.nvidia.com/self-hosted/2.24/reference/cli/runai/runai_workspace_submit) or use `runai workspace submit --help` for a full list of options
+- `--gpu-devices-request 1 --cpu-core-request 1.0` requests 1 GPU and 1 CPU for the workflow. There are multiple options for selecting GPU and CPU RAM and devices, see [here](https://run-ai-docs.nvidia.com/self-hosted/2.24/reference/cli/runai/runai_workspace_submit) or use `runai workspace submit --help` for a full list of options. Note that a **fractional GPU** can be requested instead of a whole device — see [GPU optimization tips](#gpu-optimization-tips) below.
 
 - `--user-group-source fromIdpToken` sets the user id and group ids inside the container from your identity provider (*i.e.* Okta), rather than from the container image. These will be the user and groups for the account you logged into Run:AI with in step 1 above, which are inherited from DashR for your project. You should always use this option, otherwise user and group ids may not be set up correctly inside your workspace and you may not have permission to access files on your PVC.
 
@@ -92,3 +92,15 @@ runai workspace delete <workspace-name>
 ```
 
 to delete the workspace entirely. Please note that when deleting the workspace you will lose all data inside it not saved to a mounted PVC.
+
+## GPU optimization tips {#gpu-optimization-tips}
+
+- **Request only what you need.** For interactive development, debugging, or light inference, a **fractional GPU** is usually enough and leaves more capacity available for other users. In the UI, this is the "GPU fractioning" toggle under Compute resources (see [Fractioning a GPU](runai_features.md#fractioning-a-gpu)); via the CLI, replace `--gpu-devices-request 1` with `--gpu-request-type portion --gpu-portion-request <value>`, where `<value>` is between 0 and 1 (e.g. `0.1` for 10% of a GPU), for example:
+
+    ```bash
+    runai workspace submit <workspace-name> --image sydneyinformaticshub/dgx-interactive-terminal --gpu-request-type portion --gpu-portion-request 0.1 --cpu-core-request 1.0 --user-group-source fromIdpToken --existing-pvc claimname=<pvc-name>,path=/scratch --pod-running-timeout 10m --attach
+    ```
+
+- Reserve full or multiple GPUs (`--gpu-devices-request`) for training or batch jobs that actually need the full GPU memory and compute.
+- Suspend or delete workloads you're not actively using (`runai workspace suspend` / `runai workspace delete`) to free up GPU capacity for others.
+- Check a workload's "Metrics" tab in the Run:AI UI to see actual GPU utilisation before deciding how much to request next time.

@@ -37,6 +37,23 @@ We provide a list of predefined Compute Resources such as "one-gpu", "two-gpu-16
 
 You may also further adjust the requested resources during workload configuration to better suit your purposes.
 
+### Fractioning a GPU
+
+Requesting a fraction of a GPU instead of a whole one has several benefits:
+
+- **Faster scheduling.** Smaller requests are easier for the Run:ai scheduler to fit in, so your workload is more likely to start quickly when the cluster is busy.
+- **Lower resource cost.** You only use as much of your project's GPU quota as you actually need, instead of tying up a whole GPU for a workload that only needs a small part of it.
+- **More parallel work.** A single GPU's worth of quota can be split across several fractional workloads, letting you run or develop multiple things at once instead of queuing them one after another.
+
+If a preset doesn't give you the GPU fraction you need, you can set one manually when configuring a workload's compute resources:
+
+1. Set "GPU devices" to `1`.
+2. Toggle on "GPU fractioning".
+3. Under "Set the fraction for each device", choose "% of device" from the "GPU memory" dropdown, then enter the same value in "Request" and "Limit" (e.g. `50` for half a GPU's memory).
+4. The "Total requested GPU resources" box on the right confirms the fraction (e.g. `0.50 GPUs`).
+
+![Setting a GPU fraction manually under Compute resources](../fig/workload_gpu_fractioning.png)
+
 ## Data sources {#runai-data-sources}
 [**Data sources**](https://run-ai-docs.nvidia.com/self-hosted/2.24/workloads-in-nvidia-run-ai/assets/datasources) in Run:ai provide a way to connect storage to your workloads, making datasets, model weights, and output directories accessible inside the container at runtime.
 
