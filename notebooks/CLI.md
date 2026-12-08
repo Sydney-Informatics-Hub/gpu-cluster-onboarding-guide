@@ -95,7 +95,7 @@ to delete the workspace entirely. Please note that when deleting the workspace y
 
 ## GPU optimization tips {#gpu-optimization-tips}
 
-- **Request only what you need.** For interactive development, debugging, or light inference, a **fractional GPU** is usually enough and leaves more capacity available for other users. In the UI, this is the "GPU fractioning" toggle under Compute resources (see [Fractioning a GPU in the UI](runai_features.md#fractioning-a-gpu-in-the-ui)); via the CLI, replace `--gpu-devices-request 1` with `--gpu-request-type portion --gpu-portion-request <value>`, where `<value>` is between 0 and 1 (e.g. `0.1` for 10% of a GPU), for example:
+- **Request only what you need.** For interactive development, debugging, or light inference, a **fractional GPU** is usually enough and leaves more capacity available for other users. In the UI, this is the "GPU fractioning" toggle under Compute resources (see [Fractioning a GPU](runai_features.md#fractioning-a-gpu)); via the CLI, replace `--gpu-devices-request 1` with `--gpu-request-type portion --gpu-portion-request <value>`, where `<value>` is between 0 and 1 (e.g. `0.1` for 10% of a GPU), for example:
 
     ```bash
     runai workspace submit <workspace-name> --image sydneyinformaticshub/dgx-interactive-terminal --gpu-request-type portion --gpu-portion-request 0.1 --cpu-core-request 1.0 --user-group-source fromIdpToken --existing-pvc claimname=<pvc-name>,path=/scratch --pod-running-timeout 10m --attach
